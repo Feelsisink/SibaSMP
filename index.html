@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17130f">
+<title>SibaSMP — Minecraft сервер</title>
+<style>
+:root{--bg:#17130f;--panel:#241b14;--orange:#f39a45;--cream:#f7eadb;--muted:#c0ad98;--line:#4c3828;--green:#9dc47b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--cream);background:radial-gradient(ellipse at 50% -10%,#57351f 0,transparent 45%),#15110e;font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}
+.brand{font-size:21px;font-weight:950;letter-spacing:2px;display:flex;gap:10px;align-items:center}.paw{width:38px;height:38px;border-radius:11px;background:var(--orange);display:grid;place-items:center;color:#24170d;font-size:22px}
+nav{display:flex;gap:25px;align-items:center;color:#d8c5b0;font-size:14px}nav a:hover{color:#ffc078}.navbtn,.primary{background:var(--orange);color:#24170d;border:0;border-radius:10px;padding:12px 17px;font-weight:850}
+.hero{padding:76px 0 60px;display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center;min-height:570px}
+.eyebrow{font:700 12px "Courier New",monospace;letter-spacing:2px;color:var(--orange);text-transform:uppercase}
+h1{font-size:clamp(43px,6vw,72px);line-height:.98;letter-spacing:-3px;margin:17px 0 20px;font-weight:950}h1 span{color:var(--orange)}
+.lead{max-width:500px;color:#c8b6a3;font-size:17px;line-height:1.7}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:27px 0}.primary:hover,.navbtn:hover{background:#ffc078}.secondary{border:1px solid #755035;background:#241b14;border-radius:10px;padding:12px 17px;font-weight:750}
+.serverline{font-size:13px;color:#cdbba8}.green-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:8px}
+.art{position:relative;min-height:405px;border:1px solid #65452d;border-radius:23px;overflow:hidden;background:linear-gradient(#50311d55,transparent 65%),repeating-linear-gradient(0deg,transparent 0 39px,#ffffff08 40px),repeating-linear-gradient(90deg,transparent 0 39px,#ffffff08 40px),#241a13;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 70px #0008}
+.art:before{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#c96e2b30;top:35px;right:60px}.floor{position:absolute;bottom:0;height:65px;left:0;right:0;background:#493522;border-top:8px solid #78964d}
+.mascots{position:relative;z-index:1;display:flex;align-items:flex-end;gap:2px;padding-bottom:38px}.mascot{width:min(46%,210px);height:auto;image-rendering:pixelated;filter:drop-shadow(0 13px 9px #0008)}
+.tag{position:absolute;z-index:2;background:#21170fe8;border:1px solid #6b492f;padding:9px 12px;border-radius:10px;font-size:12px;color:#f1d0aa}.tag.top{top:20px;left:20px}.tag.bottom{right:18px;bottom:17px}
+.section{padding:65px 0}.heading{text-align:center;margin-bottom:30px}.heading h2{font-size:clamp(28px,4vw,40px);margin:9px 0}.heading p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{padding:23px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#2b2118,#1d1712)}.ico{font-size:25px;margin-bottom:12px}.card h3{margin:0 0 8px}.card p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.whitelist{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:center;padding:30px;border:1px solid #76502f;border-radius:20px;background:linear-gradient(120deg,#392619,#211810)}
+.whitelist h2{font-size:31px;margin:9px 0}.whitelist p{color:#d0bda8;line-height:1.65;margin:0}.wl-note{padding:20px;border:1px solid #78512f;border-radius:14px;background:#1a120d}.wl-note b{color:#ffc078}.wl-note small{display:block;color:#a9947f;margin-top:8px;line-height:1.5}
+.ipbox{display:flex;gap:10px;align-items:center;background:#160f0b;border:1px solid #79502f;border-radius:12px;padding:8px 8px 8px 14px;white-space:nowrap}.ipbox code{font:700 15px "Courier New";color:#ffc078}.ipbox button{background:var(--orange);border:0;border-radius:8px;padding:10px 12px;font-weight:850}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{border:1px solid var(--line);border-radius:15px;padding:21px;background:#201912}.step b{display:block;color:var(--orange);font:800 12px "Courier New";letter-spacing:1px;margin-bottom:10px}.step p{margin:0;color:#c7b5a2;font-size:14px;line-height:1.6}
+footer{border-top:1px solid #39291e;padding:25px 0;color:#9c8976;font-size:13px}.foot{display:flex;justify-content:space-between;gap:15px}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:var(--orange);color:#24170d;padding:12px 18px;border-radius:10px;font-weight:850;opacity:0;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){nav{gap:12px}nav a:not(.navbtn){display:none}.hero{grid-template-columns:1fr;padding:52px 0 35px;gap:25px}.art{min-height:330px}.cards,.steps,.whitelist{grid-template-columns:1fr}.whitelist{padding:23px}.foot{flex-direction:column}.ipbox{width:100%;justify-content:space-between}.ipbox code{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="wrap"><a class="brand" href="#home"><span class="paw">🐾</span><span>SIBA<span style="color:#f39a45">SMP</span></span></a>
+<nav><a href="#about">О сервере</a><a href="#whitelist">Whitelist</a><a href="#how">Как зайти</a><a class="navbtn" href="#connect">Играть</a></nav></header>
+<main>
+<section class="hero wrap" id="home"><div><div class="eyebrow">✦ Minecraft survival server</div>
+<h1>ТВОЙ МИР.<br><span>ТВОИ ПРАВИЛА.</span></h1>
+<p class="lead">Добро пожаловать на SibaSMP! Строй свой дом, исследуй мир, находи друзей и создавай собственные истории. Рыжая сиба и кот уже ждут тебя!</p>
+<div class="actions"><button class="primary" data-copy>Скопировать IP ↗</button><a class="secondary" href="#whitelist">Как попасть на сервер</a></div>
+<div class="serverline"><span class="green-dot"></span>IP сервера: <b>sibasmp.gomc.me</b></div></div>
+<div class="art" aria-label="Пиксельные талисманы: рыжая сиба-ину и рыжий кот"><div class="tag top">★ ТАЛИСМАНЫ SIBASMP</div>
+<div class="mascots">
+<!-- Hand-drawn pixel-art Shiba Inu SVG -->
+<svg class="mascot" viewBox="0 0 180 220" role="img" aria-label="Рыжая сиба-ину">
+<g shape-rendering="crispEdges">
+<!-- curled tail -->
+<path fill="#b85d24" d="M132 127h18v-18h18V91h-18V73h-18v18h-18v18h18z"/><path fill="#f3c995" d="M145 91h18v18h-18z"/>
+<!-- body and legs -->
+<path fill="#d8792f" d="M35 105h91v67H35z"/><path fill="#f5dfbd" d="M55 121h50v49H55z"/>
+<path fill="#c56a2c" d="M40 160h27v43H40zM96 160h27v43H96z"/><path fill="#f2d8b2" d="M35 190h32v13H35zM92 190h36v13H92z"/>
+<!-- head -->
+<path fill="#d8792f" d="M35 49h18V31h27V20h27v11h24v18h10v56h-9v17H44v-17H35z"/>
+<!-- ears -->
+<path fill="#d8792f" d="M39 54V8h18v14h15v32zM106 54V22h15V8h18v46z"/>
+<path fill="#f2b77f" d="M47 43V19h8v15h9v9zM114 43V34h9V19h8v24z"/>
+<!-- cream cheeks and muzzle -->
+<path fill="#f5dfbd" d="M43 78h18v-9h18v9h18v-9h18v9h9v27h-9v9H52v-9h-9z"/>
+<!-- eyes -->
+<path fill="#2b1a12" d="M57 69h9v13h-9zM104 69h9v13h-9z"/>
+<!-- nose and mouth -->
+<path fill="#382016" d="M82 88h13v9H82z"/><path fill="none" stroke="#57301d" stroke-width="3" d="M88 97v8m0-1l-8 5m8-5l8 5"/>
+<!-- collar -->
+<path fill="#7d3024" d="M43 118h82v9H43z"/><path fill="#ffc15f" d="M78 127h14v12H78z"/>
+</g></svg>
+<!-- Hand-drawn pixel-art ginger cat -->
+<svg class="mascot" viewBox="0 0 160 210" role="img" aria-label="Рыжий кот">
+<g shape-rendering="crispEdges">
+<!-- tail -->
+<path fill="#d77b32" d="M119 133h17v-17h13V99h-13V82h-17v17h-13v17h13z"/><path fill="#f4c18a" d="M136 99h13v17h-13z"/>
+<!-- body -->
+<path fill="#df873b" d="M29 108h91v65H29z"/><path fill="#f6dfc2" d="M52 124h48v46H52z"/>
+<!-- paws -->
+<path fill="#cf7430" d="M34 160h25v39H34zM92 160h25v39H92z"/><path fill="#f4d9b8" d="M29 188h31v11H29zM88 188h34v11H88z"/>
+<!-- head -->
+<path fill="#df873b" d="M28 52h15V34h17V18h22v16h20V18h22v16h14v18h8v58h-9v13H37v-13h-9z"/>
+<!-- inner ears -->
+<path fill="#f3b2a0" d="M49 46V30h14v16zM105 46V30h14v16z"/>
+<!-- tabby markings -->
+<path fill="#b85f28" d="M69 34h9v18h-9zM86 34h9v18h-9zM44 62h9v14h-9zM117 62h9v14h-9z"/>
+<!-- muzzle -->
+<path fill="#f7e4ca" d="M42 83h18v-9h18v9h9v-9h18v9h18v25h-9v9H51v-9h-9z"/>
+<path fill="#2a1a13" d="M60 68h9v12h-9zM101 68h9v12h-9zM78 91h13v8H78z"/>
+<path fill="none" stroke="#5a3020" stroke-width="2.5" d="M84 99v8m0-1l-9 5m9-5l9 5"/>
+<!-- whiskers -->
+<path stroke="#f8e6d2" stroke-width="2" d="M48 94H28m22 8H30m82-8h20m-20 8h20"/>
+</g></svg>
+</div><div class="floor"></div><div class="tag bottom">🐕 Сиба + 🐈 Кот</div></div></section>
+
+<section class="section wrap" id="about"><div class="heading"><div class="eyebrow">Добро пожаловать домой</div><h2>Почему SibaSMP?</h2><p>Твой следующий любимый сервер может быть здесь.</p></div>
+<div class="cards"><article class="card"><div class="ico">🌲</div><h3>Выживание</h3><p>Исследуй мир, добывай ресурсы, строй базу и развивайся в своём темпе.</p></article>
+<article class="card"><div class="ico">🤝</div><h3>Играй вместе</h3><p>Зови друзей, знакомься с игроками и создавай собственные приключения.</p></article>
+<article class="card"><div class="ico">🐾</div><h3>Своя атмосфера</h3><p>У SibaSMP есть характер — рыжая сиба и кот встречают каждого игрока.</p></article></div></section>
+
+<section class="section wrap" id="whitelist"><div class="whitelist"><div><div class="eyebrow">Доступ на сервер</div><h2>Что такое WHITELIST?</h2><p>На SibaSMP действует белый список игроков (whitelist). Чтобы получить доступ, сначала зайди на Discord-канал сервера и напиши свой игровой ник. Администратор добавит тебя в whitelist — после этого ты сможешь подключиться к серверу.</p></div>
+<div class="wl-note"><b>Как попасть в whitelist?</b><p style="margin-top:8px">1. Войди в Discord сервера.<br>2. Напиши в нужном канале свой игровой ник Minecraft.<br>3. Дождись, пока администратор добавит ник в whitelist.<br>4. Заходи на SibaSMP!</p><small>Важно: указывай ник точно, как в Minecraft. Пока администратор не добавит тебя в белый список, подключиться не получится.</small></div></div></section>
+
+<section class="section wrap" id="connect"><div class="whitelist" style="grid-template-columns:1fr auto"><div><div class="eyebrow">Пора заходить</div><h2>Увидимся в игре!</h2><p>После добавления в whitelist скопируй адрес и добавь сервер в Minecraft.</p></div><div class="ipbox"><code>sibasmp.gomc.me</code><button data-copy>КОПИРОВАТЬ</button></div></div></section>
+
+<section class="section wrap" id="how"><div class="heading"><div class="eyebrow">Три простых шага</div><h2>Как подключиться</h2><p>Сначала получи доступ, затем добавь сервер в список.</p></div>
+<div class="steps"><div class="step"><b>01 / ПОЛУЧИ ДОСТУП</b><p>Зайди в Discord сервера и напиши свой игровой ник в специальном канале. Администратор добавит тебя в whitelist.</p></div><div class="step"><b>02 / ДОБАВЬ СЕРВЕР</b><p>В Minecraft открой «Сетевая игра» → «Добавить сервер» и введи <strong>sibasmp.gomc.me</strong>.</p></div><div class="step"><b>03 / ЗАХОДИ И ИГРАЙ</b><p>Сохрани сервер, выбери его в списке и нажми «Подключиться».</p></div></div></section>
+</main>
+<footer><div class="wrap foot"><b style="color:#f39a45;letter-spacing:2px">SIBASMP</b><span>© 2026 SibaSMP. Неофициальный сайт Minecraft-сервера.</span><span>Сделано с 🧡 для игроков</span></div></footer>
+<div class="toast" id="toast" role="status">IP скопирован!</div>
+<script>
+const ip='sibasmp.gomc.me',toast=document.getElementById('toast');let timer;
+async function copyIp(){try{await navigator.clipboard.writeText(ip)}catch(e){const t=document.createElement('textarea');t.value=ip;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}toast.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toast.classList.remove('show'),1800)}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',copyIp));
+</script>
+</body></html>
